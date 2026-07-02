@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build-deploy": "next build && aws s3 rm s3://ramesh.dev.lab.thelabrador.co.uk --recursive && aws s3 cp ./out/ s3://ramesh.dev.lab.thelabrador.co.uk/ --recursive && aws cloudfront create-invalidation --distribution-id E228VCOXECBQ3T --paths '/*'",
     "start": "next start",
     "lint": "eslint"
   },
